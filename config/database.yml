@@ -1,0 +1,18 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  url: <%= Rails.application.credentials.dig(:database_url) %>
+
+
+development:
+  <<: *default
+  database: town_square_development
+
+test:
+  <<: *default
+  database: town_square_test
+
+production:
+  <<: *default
+  database: wms_production

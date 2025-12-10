@@ -1,0 +1,9 @@
+<%= turbo_stream.append "groups_list" do %>
+  <% @groups.each do |group| %>
+    <%= render partial: "groups/group", locals: { group: group } %>
+  <% end %>
+<% end %>
+
+<%= turbo_stream.update "pagination" do %>
+  <%= render partial: "shared/load_more", locals: { pagy: @pagy, url: groups_path } %>
+<% end %>

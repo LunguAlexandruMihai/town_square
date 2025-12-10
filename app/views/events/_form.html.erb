@@ -1,0 +1,8 @@
+<%= form_with(model: [event.group, event], id: "event_form") do |form| %>
+  <%= form.text_field :title, required: true %>
+  <%= form.textarea :description, required: true %>
+  <%= form.text_field :date, required: true, class: "datepicker", data: { controller: "flatpickr" } %>
+  <%= form.checkbox :allow_in_town_square %>
+
+  <%= form.submit "Save", class: "w-full" %>
+<% end %>

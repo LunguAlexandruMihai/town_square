@@ -1,0 +1,9 @@
+<ul role="list" class="divide-y divide-gray-100 overflow-hidden bg-white shadow-xs outline-1 outline-gray-900/5 sm:rounded-xl" id="groups_list">
+  <% @groups.each do |group| %>
+    <%= render partial: "groups/group", locals: { group: group } %>
+  <% end %>
+</ul>
+
+<div id="pagination">
+  <%= render partial: "shared/load_more", locals: { pagy: @pagy, url: groups_path } %>
+</div>

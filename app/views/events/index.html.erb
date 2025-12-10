@@ -1,0 +1,35 @@
+<div class="bg-white px-4 py-4 shadow-sm overflow-hidden bg-white shadow-xs outline-1 outline-gray-900/5 sm:rounded-xl mb-4">
+  <div class="sm:flex sm:items-baseline sm:justify-between">
+    <div class="sm:w-0 sm:flex-1">
+      <h1 id="message-heading" class="text-lg font-medium text-gray-900"><%= @group.name %></h1>
+    </div>
+    <%= link_to new_group_event_path(@group), data: { turbo_frame: "modal" }, class: "rounded-sm bg-cyan-600 px-2 py-1 text-xs font-semibold text-white shadow-xs hover:bg-cyan-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-600 cursor-pointer" do %>
+      Add Event
+    <% end %>
+  </div>
+  <div class="mt-1 space-y-6 text-sm text-gray-800">
+    <%= @group.description %>
+  </div>
+</div>
+
+<% if @events.empty? %>
+  <button type="button" class="relative block w-full rounded-lg border-2 border-dashed border-gray-300 p-12 text-center hover:border-gray-400 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-600">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="mx-auto size-12 text-gray-400">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5m-9-6h.008v.008H12v-.008ZM12 15h.008v.008H12V15Zm0 2.25h.008v.008H12v-.008ZM9.75 15h.008v.008H9.75V15Zm0 2.25h.008v.008H9.75v-.008ZM7.5 15h.008v.008H7.5V15Zm0 2.25h.008v.008H7.5v-.008Zm6.75-4.5h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V15Zm0 2.25h.008v.008h-.008v-.008Zm2.25-4.5h.008v.008H16.5v-.008Zm0 2.25h.008v.008H16.5V15Z" />
+    </svg>
+
+    <span class="mt-2 block text-sm font-semibold text-gray-900">No events were found</span>
+  </button>
+<% else %>
+  <p id="communities-headline" class="text-sm font-medium text-gray-500">Events</p>
+  <ul role="list" class="space-y-4 mt-4" id="events_list">
+    <% @events.each do |event| %>
+      <%= render partial: "events/event", locals: { event: event } %>
+    <% end %>
+  </ul>
+
+  <div id="pagination">
+    <%= render partial: "shared/load_more", locals: { pagy: @pagy, url: group_events_path(@group) } %>
+  </div>
+<% end %>
+

@@ -1,0 +1,6 @@
+<%= form_with(url: sign_in_path) do |form| %>
+  <%= form.email_field :email, required: true, autocomplete: "email" %>
+  <%= form.password_field :password, required: true, autocomplete: "current-password" %>
+
+  <%= form.submit "Sign in", class: "w-full", data: { turbo_frame: "_top" } %>
+<% end %>

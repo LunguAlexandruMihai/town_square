@@ -1,0 +1,10 @@
+<% if pagy.next.present? %>
+  <%= button_to "Load more", url,
+    params: { page: pagy.next },
+    method: :get,
+    data: {
+      "turbo-stream": true,
+      "turbo-submits-with": "Loading..."
+    },
+    class: "w-full mt-4 inline-flex items-center justify-center text-sm font-medium ring-offset-background bg-cyan-600 text-white hover:bg-cyan-500 h-9 rounded-md px-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50" %>
+<% end %>

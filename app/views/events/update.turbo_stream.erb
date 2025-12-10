@@ -1,0 +1,9 @@
+<%= turbo_stream.replace "event_#{@event.id}" do %>
+  <%= render 'event', event: @event %>
+<% end %>
+
+<%= turbo_stream.update "modal", "" %>
+
+<%= turbo_stream.update "flash" do %>
+  <%= render "shared/flash" %>
+<% end %>

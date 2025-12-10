@@ -1,0 +1,19 @@
+<div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+  <%= render 'sessions/form' %>
+
+  <p class="mt-10 text-center text-sm/6 text-gray-500">
+    Not a member?
+    <%= link_to "Register", sign_up_path, class: "font-semibold text-cyan-600 hover:text-cyan-500" %>
+  </p>
+
+
+  <div>
+    Sample accounts for testing:
+    <ul class="mt-4 list-disc list-inside text-sm text-gray-600">
+      <li>Email: joe.doe@example.com | Password: password123</li>
+      <li>Email: frodo.baggins@bagend.me | Password: password123</li>
+      <li>Email: gandalf.grey@istari.org | Password: password123</li>
+      <li>Email: legolas.greenleaf@mirkwood.el | Password: password123</li>
+    </ul>
+  </div>
+</div>

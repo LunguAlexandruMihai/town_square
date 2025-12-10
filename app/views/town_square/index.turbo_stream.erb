@@ -1,0 +1,9 @@
+<%= turbo_stream.append "events_list" do %>
+  <% @events.each do |event| %>
+    <%= render partial: "events/event", locals: { event: event } %>
+  <% end %>
+<% end %>
+
+<%= turbo_stream.update "pagination" do %>
+  <%= render partial: "shared/load_more", locals: { pagy: @pagy, url: root_path } %>
+<% end %>
